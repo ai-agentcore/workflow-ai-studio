@@ -1,0 +1,130 @@
+version: 0.3.1
+kind: app
+app:
+  name: 算命rag
+  description: ''
+  mode: advanced-chat
+  icon: 🤖
+  icon_background: '#FFEAD5'
+workflow:
+  graph:
+    nodes:
+    - id: start_1
+      type: custom
+      position:
+        x: 100
+        y: 100
+      data:
+        type: start
+        title: 开始
+        variables:
+        - variable: language
+          label: language
+          type: text-input
+          max_length: 48
+          required: false
+    - id: http_1
+      type: custom
+      position:
+        x: 400
+        y: 100
+      data:
+        type: http-request
+        title: HTTP 请求
+        method: post
+        url: https://api.example.com/search
+        authorization:
+          type: no-auth
+          config: null
+        headers: X-API-Key:EXAMPLE_API_KEY
+        params: ''
+        body:
+          type: json
+          data:
+          - id: key-value-1
+            key: ''
+            type: text
+            value: "{\n  \"query\": \"{{#start_1.text#}}农历计算\"\n}"
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        retry_config:
+          retry_enabled: true
+          max_retries: 3
+          retry_interval: 100
+        ssl_verify: true
+    - id: llm_1
+      type: custom
+      position:
+        x: 700
+        y: 100
+      data:
+        type: llm
+        title: 算命应用
+        model:
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+          name: DeepSeek-V3-0324
+          mode: chat
+          completion_params:
+            temperature: 0.7
+        prompt_template:
+        - role: system
+          text: 你是一个算命助手
+          id: sys-1
+        - role: user
+          text: '当前时间：{{#time_node.text#}}
+
+            用户问题：{{#sys.query#}}
+
+            语种：{{#start_1.language#}}'
+          id: user-1
+        memory:
+          query_prompt_template: '当前时间：{{#time_node.text#}}
+
+            用户问题：{{#sys.query#}}
+
+            语种：{{#start_1.language#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: true
+            size: 20
+        context:
+          enabled: false
+          variable_selector: []
+        vision:
+          enabled: false
+    - id: answer_1
+      type: custom
+      position:
+        x: 1000
+        y: 100
+      data:
+        type: answer
+        title: 直接回复
+        answer: '{{#llm_1.text#}}'
+    edges:
+    - id: edge_1
+      source: start_1
+      target: http_1
+      sourceHandle: source
+      targetHandle: target
+    - id: edge_2
+      source: http_1
+      target: llm_1
+      sourceHandle: source
+      targetHandle: target
+    - id: edge_3
+      source: llm_1
+      target: answer_1
+      sourceHandle: source
+      targetHandle: target
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1
+  conversation_variables: []
+  features: {}
+  environment_variables: {}

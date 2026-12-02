@@ -1,0 +1,85 @@
+version: '0.4.0'
+kind: app
+app:
+  name: Agent测试
+  description: ''
+  mode: advanced-chat
+workflow:
+  graph:
+    nodes:
+      - id: '1751390574375'
+        type: custom
+        position: {x: 933, y: 312}
+        data:
+          type: start
+          title: 开始
+          variables:
+            - variable: language
+              label: language
+              type: text-input
+              max_length: 48
+              required: false
+      - id: '1760345295077'
+        type: custom
+        position: {x: 1235, y: 312}
+        data:
+          type: agent
+          title: Agent
+          agent_strategy_provider_name: junjiem/mcp_see_agent/mcp_see_agent
+          agent_strategy_name: mcp_sse_function_calling
+          agent_strategy_label: FunctionCalling (支持 MCP 工具)
+          agent_parameters:
+            model:
+              type: constant
+              value:
+                provider: langgenius/openai/openai
+                model: gpt-5
+                mode: chat
+                model_type: llm
+                completion_params: {}
+            query:
+              type: constant
+              value: '{{#sys.query#}}'
+            instruction:
+              type: constant
+              value: 你是一个编程助手
+            mcp_servers_config:
+              type: constant
+              value: |
+                {
+                  "server_name1": {
+                    "transport": "sse",
+                    "url": "https://mcp.example.com/sse"
+                  },
+                  "server_name2": {
+                    "transport": "streamable_http",
+                    "url": "https://mcp.example.com/sse"
+                  }
+                }
+            tools:
+              type: constant
+              value:
+                - enabled: true
+                  type: builtin
+                  provider_name: langgenius/google/google
+                  tool_name: google_search
+                  tool_label: 谷歌搜索
+                  tool_description: 一个用于执行 Google SERP 搜索的工具
+                  schemas: []
+      - id: '1760344458181'
+        type: custom
+        position: {x: 1537, y: 312}
+        data:
+          type: answer
+          title: 直接回复
+          answer: aa
+    edges:
+      - id: edge_1
+        source: '1751390574375'
+        target: '1760345295077'
+      - id: edge_2
+        source: '1760345295077'
+        target: '1760344458181'
+  conversation_variables: []
+  features: {}
+  environment_variables: []

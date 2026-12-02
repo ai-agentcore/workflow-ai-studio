@@ -1,0 +1,175 @@
+version: "0.1"
+kind: "workflow"
+type: "dify"
+app:
+  name: "兼容性测试工作流"
+  description: "测试包含不兼容节点的工作流转换"
+  mode: "workflow"
+workflow:
+  graph:
+    nodes:
+      - id: start_node
+        type: custom
+        position:
+          x: 30
+          y: 282
+        data:
+          type: start
+          title: "开始"
+          variables:
+            - variable: user_input
+              type: string
+              required: true
+
+      # LLM 节点 - 需要配置模型供应商
+      - id: llm_node_1
+        type: custom
+        position:
+          x: 300
+          y: 282
+        data:
+          type: llm
+          title: "AI 处理"
+          model:
+            provider: openai
+            name: gpt-4
+            completion_params:
+              temperature: 0.7
+          prompt_template:
+            - role: system
+              text: "你是一个助手"
+            - role: user
+              text: "{{#start_node.user_input#}}"
+
+      # 不支持的工具节点 1: 网页抓取
+      - id: web_scraper_node
+        type: custom
+        position:
+          x: 600
+          y: 200
+        data:
+          type: tool
+          title: "网页抓取"
+          tool_name: web-scraper
+          provider_id: builtin
+          tool_parameters:
+            url: "{{#llm_node_1.text#}}"
+            selector: "body"
+
+      # 不支持的工具节点 2: 时间工具
+      - id: time_node
+        type: custom
+        position:
+          x: 600
+          y: 350
+        data:
+          type: tool
+          title: "获取时间"
+          tool_name: time
+          provider_id: builtin
+          tool_parameters:
+            format: "YYYY-MM-DD HH:mm:ss"
+
+      # 知识库检索节点 - 需要配置
+      - id: knowledge_node
+        type: custom
+        position:
+          x: 900
+          y: 200
+        data:
+          type: knowledge-retrieval
+          title: "知识库查询"
+          dataset_ids:
+            - "dataset_123"
+            - "dataset_456"
+          query:
+            variable_selector:
+              - llm_node_1
+              - text
+
+      # HTTP 请求节点 - 需要配置
+      - id: http_node
+        type: custom
+        position:
+          x: 900
+          y: 350
+        data:
+          type: http-request
+          title: "API 调用"
+          method: POST
+          url: "https://api.example.com/data"
+          authorization:
+            type: bearer
+            config:
+              token: "{{#env.API_TOKEN#}}"
+          body:
+            data: "{{#time_node.result#}}"
+
+      # LLM 节点 2 - 需要配置
+      - id: llm_node_2
+        type: custom
+        position:
+          x: 1200
+          y: 282
+        data:
+          type: llm
+          title: "结果总结"
+          model:
+            provider: anthropic
+            name: claude-3-opus
+            completion_params:
+              temperature: 0.5
+          prompt_template:
+            - role: system
+              text: "总结以下信息"
+            - role: user
+              text: "网页: {{#web_scraper_node.result#}}\n知识库: {{#knowledge_node.result#}}\nAPI: {{#http_node.result#}}"
+
+      # Answer 节点 - 完全兼容
+      - id: answer_node
+        type: custom
+        position:
+          x: 1500
+          y: 282
+        data:
+          type: answer
+          title: "回答"
+          answer: "{{#llm_node_2.text#}}"
+
+    edges:
+      - id: edge_1
+        source: start_node
+        target: llm_node_1
+
+      - id: edge_2
+        source: llm_node_1
+        target: web_scraper_node
+
+      - id: edge_3
+        source: llm_node_1
+        target: time_node
+
+      - id: edge_4
+        source: web_scraper_node
+        target: knowledge_node
+
+      - id: edge_5
+        source: time_node
+        target: http_node
+
+      - id: edge_6
+        source: knowledge_node
+        target: llm_node_2
+
+      - id: edge_7
+        source: http_node
+        target: llm_node_2
+
+      - id: edge_8
+        source: llm_node_2
+        target: answer_node
+
+  conversation_variables: []
+  features: {}
+  environment_variables: {}
+

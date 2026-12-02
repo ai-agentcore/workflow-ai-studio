@@ -1,0 +1,22 @@
+{
+  "name": "funflowdslconverter",
+  "version": "1.0.0",
+  "description": "Dify DSL 转换器，支持完整的转换流程： 1. Dify DSL → AIStudio DSL (Python) 2. AIStudio DSL → Flow Definition (TypeScript)",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "example": "examples",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "js-yaml": "^4.1.1",
+    "lodash": "^4.18.1",
+    "yaml": "^2.8.3"
+  }
+}

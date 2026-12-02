@@ -1,0 +1,410 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 4）算命rag
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.3@5a7f82fa86e28332ad51941d0b491c1e8a38ead539656442f7bf4c6129cd15fa
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables:
+  - description: var_7
+    id: 2c045e80-2d9c-4df3-ac4d-b8fe85b14309
+    name: var_7
+    selector:
+    - conversation
+    - var_7
+    value:
+    - name: Bob
+    value_type: array[object]
+  - description: ''
+    id: a6d8083b-59d5-4607-a7a6-5691ee78a167
+    name: var_6
+    selector:
+    - conversation
+    - var_6
+    value:
+    - false
+    - true
+    value_type: array[boolean]
+  - description: ''
+    id: 727f5456-1c09-44e3-8bc3-fa168e30743c
+    name: var_5
+    selector:
+    - conversation
+    - var_5
+    value:
+    - 1
+    - 2
+    value_type: array[number]
+  - description: ''
+    id: 93e04c49-e71a-4f9f-b7bb-b9ad21887253
+    name: var_4
+    selector:
+    - conversation
+    - var_4
+    value:
+    - aa
+    - bb
+    value_type: array[string]
+  - description: var_3
+    id: 232dbfc8-dc1f-49b9-b663-56eacb0fab97
+    name: var_3
+    selector:
+    - conversation
+    - var_3
+    value:
+      name: John
+    value_type: object
+  - description: var_2
+    id: a8b24ee7-62d3-4d91-b91a-cb1be1139fb2
+    name: var_2
+    selector:
+    - conversation
+    - var_2
+    value: true
+    value_type: boolean
+  - description: var_1
+    id: 5e6d6b0f-9961-4a13-831b-f5ee1e815401
+    name: var_1
+    selector:
+    - conversation
+    - var_1
+    value: 11
+    value_type: integer
+  - description: var_0
+    id: 861e8428-ecf1-4ae0-be8d-3ec65efee14e
+    name: var_0
+    selector:
+    - conversation
+    - var_0
+    value: default
+    value_type: string
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: iteration
+      id: 1751390574375-source-1760493982398-target
+      source: '1751390574375'
+      sourceHandle: source
+      target: '1760493982398'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760493982398'
+        sourceType: iteration-start
+        targetType: llm
+      id: 1760493982398start-source-1760494058857-target
+      source: 1760493982398start
+      sourceHandle: source
+      target: '1760494058857'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760493982398'
+        sourceType: llm
+        targetType: code
+      id: 1760494058857-source-1760494241214-target
+      source: '1760494058857'
+      sourceHandle: source
+      target: '1760494241214'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760493982398'
+        sourceType: code
+        targetType: answer
+      id: 1760494241214-source-1760494257294-target
+      source: '1760494241214'
+      sourceHandle: source
+      target: '1760494257294'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: answer
+      id: 1760493982398-source-1760359879442-target
+      source: '1760493982398'
+      sourceHandle: source
+      target: '1760359879442'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: language
+          max_length: 48
+          options: []
+          required: false
+          type: text-input
+          variable: language
+      height: 88
+      id: '1751390574375'
+      position:
+        x: 30
+        y: 320.5
+      positionAbsolute:
+        x: 30
+        y: 320.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: '{{#1760493982398.output#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 103
+      id: '1760359879442'
+      position:
+        x: 1502
+        y: 320.5
+      positionAbsolute:
+        x: 1502
+        y: 320.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        height: 241
+        is_parallel: false
+        iterator_input_type: array[object]
+        iterator_selector:
+        - conversation
+        - var_7
+        output_selector:
+        - '1760494058857'
+        - text
+        output_type: array[string]
+        parallel_nums: 10
+        selected: true
+        start_node_id: 1760493982398start
+        title: 迭代
+        type: iteration
+        width: 1110
+      height: 241
+      id: '1760493982398'
+      position:
+        x: 332
+        y: 320.5
+      positionAbsolute:
+        x: 332
+        y: 320.5
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1110
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1760493982398start
+      parentId: '1760493982398'
+      position:
+        x: 60
+        y: 96.5
+      positionAbsolute:
+        x: 392
+        y: 417
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760493982398'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4o-mini
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 0149da90-b719-43dd-8976-0652012ddfec
+          role: system
+          text: '{{#sys.query#}} {{#1760493982398.item#}}{{#1760493982398.index#}}'
+        - id: 4cf5e481-e4d5-4885-9ac4-df65aa808201
+          role: user
+          text: '{{#sys.query#}}'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1760494058857'
+      parentId: '1760493982398'
+      position:
+        x: 204
+        y: 76.5
+      positionAbsolute:
+        x: 536
+        y: 397
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\ndef main(arg1: str, arg2: str):\n    return {\n        \"result\"\
+          : arg1 + arg2,\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760493982398'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 代码执行
+        type: code
+        variables:
+        - value_selector:
+          - '1760493982398'
+          - item
+          value_type: object
+          variable: arg1
+        - value_selector:
+          - '1760493982398'
+          - index
+          value_type: number
+          variable: arg2
+      height: 52
+      id: '1760494241214'
+      parentId: '1760493982398'
+      position:
+        x: 506
+        y: 94.5
+      positionAbsolute:
+        x: 838
+        y: 415
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        answer: '{{#1760494241214.result#}}
+
+          {{#1760493982398.index#}}
+
+          {{#1760494058857.text#}}'
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1760493982398'
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 121
+      id: '1760494257294'
+      parentId: '1760493982398'
+      position:
+        x: 808
+        y: 60
+      positionAbsolute:
+        x: 1140
+        y: 380.5
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7
+  rag_pipeline_variables: []
+

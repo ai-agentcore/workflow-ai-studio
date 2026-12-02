@@ -1,0 +1,111 @@
+version: '0.4.0'
+kind: app
+app:
+  name: 变量赋值测试
+  description: ''
+  mode: advanced-chat
+workflow:
+  graph:
+    nodes:
+      - id: '1751390574375'
+        type: custom
+        position: {x: 30, y: 463}
+        data:
+          type: start
+          title: 开始
+          variables:
+            - variable: language
+              label: language
+              type: text-input
+              max_length: 48
+              required: false
+      - id: '1760434503507'
+        type: custom
+        position: {x: 332, y: 463}
+        data:
+          type: assigner
+          title: 变量赋值
+          version: '2'
+          items:
+            - input_type: constant
+              operation: set
+              value: test
+              variable_selector: [conversation, var_0]
+              write_mode: over-write
+            - input_type: variable
+              operation: over-write
+              value: [sys, query]
+              variable_selector: [conversation, var_0]
+              write_mode: over-write
+            - input_type: constant
+              operation: +=
+              value: 1
+              variable_selector: [conversation, var_1]
+              write_mode: over-write
+            - input_type: constant
+              operation: -=
+              value: 1
+              variable_selector: [conversation, var_1]
+              write_mode: over-write
+            - input_type: variable
+              operation: append
+              value: [sys, conversation_id]
+              variable_selector: [conversation, var_4]
+              write_mode: over-write
+            - input_type: variable
+              operation: remove-first
+              value: ''
+              variable_selector: [conversation, var_4]
+              write_mode: over-write
+            - input_type: variable
+              operation: remove-last
+              value: ''
+              variable_selector: [conversation, var_4]
+              write_mode: over-write
+            - input_type: variable
+              operation: clear
+              value: ''
+              variable_selector: [conversation, var_5]
+              write_mode: over-write
+      - id: '1760359879442'
+        type: custom
+        position: {x: 634, y: 463}
+        data:
+          type: answer
+          title: 直接回复
+          answer: |
+            {{#conversation.var_0#}}
+            {{#conversation.var_1#}}
+            {{#conversation.var_4#}}
+    edges:
+      - id: edge_1
+        source: '1751390574375'
+        target: '1760434503507'
+        data:
+          sourceType: start
+          targetType: assigner
+      - id: edge_2
+        source: '1760434503507'
+        target: '1760359879442'
+        data:
+          sourceType: assigner
+          targetType: answer
+  conversation_variables:
+    - id: 861e8428-ecf1-4ae0-be8d-3ec65efee14e
+      name: var_0
+      value_type: string
+      value: default
+    - id: 5e6d6b0f-9961-4a13-831b-f5ee1e815401
+      name: var_1
+      value_type: integer
+      value: 11
+    - id: 93e04c49-e71a-4f9f-b7bb-b9ad21887253
+      name: var_4
+      value_type: array[string]
+      value: [aa, bb]
+    - id: 727f5456-1c09-44e3-8bc3-fa168e30743c
+      name: var_5
+      value_type: array[number]
+      value: [1, 2]
+  features: {}
+  environment_variables: []

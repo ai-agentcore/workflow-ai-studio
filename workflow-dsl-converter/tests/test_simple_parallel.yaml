@@ -1,0 +1,124 @@
+app:
+  description: 测试并行工作流
+  mode: advanced-chat
+  name: test-parallel-workflow
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  graph:
+    edges:
+    - data:
+        sourceType: start
+        targetType: llm
+      id: 1-2
+      source: '1'
+      sourceHandle: source
+      target: '2'
+      targetHandle: target
+    - data:
+        sourceType: llm
+        targetType: code
+      id: 2-3
+      source: '2'
+      sourceHandle: source
+      target: '3'
+      targetHandle: target
+    - data:
+        sourceType: llm
+        targetType: code
+      id: 2-4
+      source: '2'
+      sourceHandle: source
+      target: '4'
+      targetHandle: target
+    - data:
+        sourceType: code
+        targetType: answer
+      id: 3-5
+      source: '3'
+      sourceHandle: source
+      target: '5'
+      targetHandle: target
+    - data:
+        sourceType: code
+        targetType: answer
+      id: 4-5
+      source: '4'
+      sourceHandle: source
+      target: '5'
+      targetHandle: target
+    nodes:
+    - data:
+        title: 开始
+        type: start
+        variables: []
+      id: '1'
+      position:
+        x: 100
+        y: 100
+      positionAbsolute:
+        x: 100
+        y: 100
+      type: custom
+    - data:
+        model:
+          name: Qwen3-235B-A22B
+          provider: langgenius/openai_api_compatible/openai_api_compatible
+        prompt_template:
+        - role: system
+          text: 你是助手
+        title: LLM节点
+        type: llm
+      id: '2'
+      position:
+        x: 400
+        y: 100
+      positionAbsolute:
+        x: 400
+        y: 100
+      type: custom
+    - data:
+        code: 'def main(): return {"result": "ok"}'
+        code_language: python3
+        outputs:
+          result:
+            type: string
+        title: 代码1
+        type: code
+      id: '3'
+      position:
+        x: 700
+        y: 50
+      positionAbsolute:
+        x: 700
+        y: 50
+      type: custom
+    - data:
+        code: 'def main(): return {"result": "ok"}'
+        code_language: python3
+        outputs:
+          result:
+            type: string
+        title: 代码2
+        type: code
+      id: '4'
+      position:
+        x: 700
+        y: 150
+      positionAbsolute:
+        x: 700
+        y: 150
+      type: custom
+    - data:
+        answer: 完成
+        title: 回答
+        type: answer
+      id: '5'
+      position:
+        x: 1000
+        y: 100
+      positionAbsolute:
+        x: 1000
+        y: 100
+      type: custom

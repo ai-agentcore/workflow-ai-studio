@@ -1,0 +1,362 @@
+version: 0.0.1
+kind: workflow
+type: ai-studio
+app:
+  name: 并行边测试
+  description: ''
+  mode: Express
+dependencies: []
+workflow:
+  graph:
+    nodes:
+    - id: '1751390574375'
+      type: custom
+      data:
+        type: start
+        title: 开始
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        variables:
+        - variable: language
+          label: language
+          type: text-input
+      position:
+        x: 30
+        y: 463
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 0
+        y: 0
+      width: 244
+      height: 54
+      selected: false
+    - id: '1760438352218'
+      type: custom
+      data:
+        type: llm
+        title: LLM
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        variables: []
+        model:
+          provider: OpenAI
+          name: gpt-4o-mini
+          url: ''
+          mode: gpt-4o-mini
+          completion_params:
+            temperature: 0.7
+          api_key: ''
+          features:
+          - agent-thought
+          model_set_provider: OpenAI
+          model_type: llm
+          modelType: llm
+        prompt_template:
+        - role: system
+          text: '{{#sys.query#}}'
+        context:
+          enabled: true
+          variable_selector:
+          - sys
+          - query
+        vision:
+          enabled: false
+      position:
+        x: 332
+        y: 463
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 0
+        y: 0
+      width: 244
+      height: 54
+      selected: false
+    - id: 1760438352218_parallel
+      type: custom
+      data:
+        type: parallel
+        title: 1760438352218 parallel
+        desc: ''
+        start_node_id: 1760438352218_parallelstart
+        iterator_selector: []
+        output_selector: []
+        _children:
+        - 1760438352218_parallelstart
+        - '1760359879442'
+        - 1760438352218_parallelstart_1760438411104
+        - '1760438411104'
+        _parallelChildren:
+        - parallelStartNodeId: 1760438352218_parallelstart
+          parallelChildren:
+          - '1760359879442'
+        - parallelStartNodeId: 1760438352218_parallelstart_1760438411104
+          parallelChildren:
+          - '1760438411104'
+        is_parallel: false
+        parallel_nums: 10
+        error_handle_mode: terminated
+        selected: false
+        _connectedSourceHandleIds:
+        - source
+        _connectedTargetHandleIds:
+        - target
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+      position:
+        x: 636
+        y: 341
+      targetPosition: left
+      sourcePosition: right
+      zIndex: 1
+      positionAbsolute:
+        x: 636
+        y: 341
+      width: 500
+      height: 455
+      selected: false
+    - id: 1760438352218_parallelstart
+      type: custom-parallel-start
+      data:
+        title: ''
+        desc: ''
+        type: parallel-start
+        isInParallel: true
+        parallel_start_id: 1760438352218_parallelstart
+        selected: false
+        _connectedSourceHandleIds:
+        - source
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+      position:
+        x: 24
+        y: 68
+      targetPosition: left
+      sourcePosition: right
+      zIndex: 1002
+      parentId: 1760438352218_parallel
+      selectable: false
+      draggable: false
+      positionAbsolute:
+        x: 660
+        y: 409
+      width: 44
+      height: 48
+    - id: '1760359879442'
+      type: custom
+      data:
+        type: answer
+        title: 直接回复
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        isInParallel: true
+        parallel_id: 1760438352218_parallel
+        answer: 测试
+        parallel_start_id: 1760438352218_parallelstart
+      position:
+        x: 49
+        y: 80
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 685
+        y: 421
+      width: 244
+      height: 54
+      selected: false
+      parentId: 1760438352218_parallel
+    - id: 1760438352218_parallelstart_1760438411104
+      type: custom-parallel-start
+      data:
+        title: ''
+        desc: ''
+        type: parallel-start
+        isInParallel: true
+        parallel_start_id: 1760438352218_parallelstart_1760438411104
+        selected: false
+        _connectedSourceHandleIds:
+        - source
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+      position:
+        x: 24
+        y: 168
+      targetPosition: left
+      sourcePosition: right
+      zIndex: 1002
+      parentId: 1760438352218_parallel
+      selectable: true
+      draggable: false
+      positionAbsolute:
+        x: 660
+        y: 509
+      width: 44
+      height: 48
+    - id: '1760438411104'
+      type: custom
+      data:
+        type: code
+        title: 代码执行
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        isInParallel: true
+        parallel_id: 1760438352218_parallel
+        variables:
+        - variable: arg1
+          value_selector:
+          - '1760438352218'
+          - text
+        - variable: arg2
+          value_selector:
+          - '1760438352218'
+          - reasoning_content
+        code_language: python3
+        code: "def main(arg1: str, arg2: str):\n    return {\"result\": arg1 + arg2}\n"
+        outputs:
+          result:
+            type: string
+        error_strategy: fail-branch
+        parallel_start_id: 1760438352218_parallelstart_1760438411104
+      position:
+        x: 73
+        y: 325
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 709
+        y: 666
+      width: 244
+      height: 54
+      selected: false
+      parentId: 1760438352218_parallel
+    - id: end_node
+      type: custom
+      data:
+        type: end
+        title: 结束
+        desc: ''
+        outputs: []
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds:
+        - target
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+      position:
+        x: 1436
+        y: 341.0
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 1436
+        y: 341.0
+      width: 244
+      height: 54
+      selected: false
+    edges:
+    - id: edge_1
+      type: custom
+      source: '1751390574375'
+      sourceHandle: source
+      target: '1760438352218'
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: llm
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    - id: 1760438352218-source-1760438352218_parallel-target
+      type: custom
+      source: '1760438352218'
+      sourceHandle: source
+      target: 1760438352218_parallel
+      targetHandle: target
+      data:
+        sourceType: llm
+        targetType: parallel
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    - id: 1760438352218_parallelstart-source-1760359879442-target
+      type: custom
+      source: 1760438352218_parallelstart
+      sourceHandle: source
+      target: '1760359879442'
+      targetHandle: target
+      data:
+        sourceType: parallel-start
+        targetType: answer
+        isInIteration: false
+        isInLoop: false
+        isInParallel: true
+        parallel_id: 1760438352218_parallel
+      zIndex: 1002
+      selected: false
+    - id: 1760438352218_parallelstart_1760438411104-source-1760438411104-target
+      type: custom
+      source: 1760438352218_parallelstart_1760438411104
+      sourceHandle: source
+      target: '1760438411104'
+      targetHandle: target
+      data:
+        sourceType: parallel-start
+        targetType: code
+        isInIteration: false
+        isInLoop: false
+        isInParallel: true
+        parallel_id: 1760438352218_parallel
+      zIndex: 1002
+      selected: false
+    - id: 1760438352218_parallel-source-end_node-target
+      type: custom
+      source: 1760438352218_parallel
+      sourceHandle: source
+      target: end_node
+      targetHandle: target
+      data:
+        sourceType: parallel
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7
+  features: {}
+  environment_variables: {}
+  conversation_variables: []

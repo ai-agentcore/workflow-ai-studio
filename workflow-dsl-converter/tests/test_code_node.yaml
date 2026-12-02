@@ -1,0 +1,86 @@
+version: '0.4.0'
+kind: app
+app:
+  name: Code节点测试
+  description: ''
+  mode: advanced-chat
+workflow:
+  graph:
+    nodes:
+      - id: '1751390574375'
+        type: custom
+        position: {x: 933, y: 312}
+        data:
+          type: start
+          title: 开始
+          variables:
+            - variable: language
+              label: language
+              type: text-input
+              max_length: 48
+              required: false
+      - id: '1760352081339'
+        type: custom
+        position: {x: 1235, y: 312}
+        data:
+          type: code
+          title: 代码执行
+          code: |
+            def main(arg1: str, arg2: str):
+                return {
+                    "result": arg1 + arg2,
+                }
+          code_language: python3
+          error_strategy: fail-branch
+          outputs:
+            result:
+              type: string
+              children: null
+          retry_config:
+            retry_enabled: true
+            max_retries: 3
+            retry_interval: 1000
+          variables:
+            - variable: arg1
+              value_selector: [sys, query]
+              value_type: string
+            - variable: arg2
+              value_selector: [sys, user_id]
+              value_type: string
+      - id: '1760344458181'
+        type: custom
+        position: {x: 1621, y: 510}
+        data:
+          type: answer
+          title: 错误回复
+          answer: 错误
+      - id: '1760352117108'
+        type: custom
+        position: {x: 1641, y: 198}
+        data:
+          type: answer
+          title: 成功回复
+          answer: 正确
+    edges:
+      - id: edge_1
+        source: '1751390574375'
+        target: '1760352081339'
+        data:
+          sourceType: start
+          targetType: code
+      - id: edge_2
+        source: '1760352081339'
+        sourceHandle: fail-branch
+        target: '1760344458181'
+        data:
+          sourceType: code
+          targetType: answer
+      - id: edge_3
+        source: '1760352081339'
+        target: '1760352117108'
+        data:
+          sourceType: code
+          targetType: answer
+  conversation_variables: []
+  features: {}
+  environment_variables: []

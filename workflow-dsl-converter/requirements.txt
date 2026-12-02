@@ -1,0 +1,14 @@
+# FunFlowDSLConverter Python Dependencies
+
+# Web framework (Custom Runtime)
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# YAML processing
+PyYAML==6.0.1
+
+# Existing dependencies (keep these)
+requests>=2.31.0
+
+# Optional: for better subprocess handling
+sh==2.0.6

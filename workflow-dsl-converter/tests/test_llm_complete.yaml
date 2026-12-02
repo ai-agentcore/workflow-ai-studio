@@ -1,0 +1,291 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: 4）算命rag
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.3@5a7f82fa86e28332ad51941d0b491c1e8a38ead539656442f7bf4c6129cd15fa
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables:
+  - description: var_7
+    id: 2c045e80-2d9c-4df3-ac4d-b8fe85b14309
+    name: var_7
+    selector:
+    - conversation
+    - var_7
+    value:
+    - name: Bob
+    value_type: array[object]
+  - description: ''
+    id: a6d8083b-59d5-4607-a7a6-5691ee78a167
+    name: var_6
+    selector:
+    - conversation
+    - var_6
+    value:
+    - false
+    - true
+    value_type: array[boolean]
+  - description: ''
+    id: 727f5456-1c09-44e3-8bc3-fa168e30743c
+    name: var_5
+    selector:
+    - conversation
+    - var_5
+    value:
+    - 1
+    - 2
+    value_type: array[number]
+  - description: ''
+    id: 93e04c49-e71a-4f9f-b7bb-b9ad21887253
+    name: var_4
+    selector:
+    - conversation
+    - var_4
+    value:
+    - aa
+    - bb
+    value_type: array[string]
+  - description: var_3
+    id: 232dbfc8-dc1f-49b9-b663-56eacb0fab97
+    name: var_3
+    selector:
+    - conversation
+    - var_3
+    value:
+      name: John
+    value_type: object
+  - description: var_2
+    id: a8b24ee7-62d3-4d91-b91a-cb1be1139fb2
+    name: var_2
+    selector:
+    - conversation
+    - var_2
+    value: true
+    value_type: boolean
+  - description: var_1
+    id: 5e6d6b0f-9961-4a13-831b-f5ee1e815401
+    name: var_1
+    selector:
+    - conversation
+    - var_1
+    value: 11
+    value_type: integer
+  - description: var_0
+    id: 861e8428-ecf1-4ae0-be8d-3ec65efee14e
+    name: var_0
+    selector:
+    - conversation
+    - var_0
+    value: default
+    value_type: string
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1751390574375-source-1760442406177-target
+      source: '1751390574375'
+      sourceHandle: source
+      target: '1760442406177'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1760442406177-fail-branch-1760441183573-target
+      source: '1760442406177'
+      sourceHandle: fail-branch
+      target: '1760441183573'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1760442406177-source-1760359879442-target
+      source: '1760442406177'
+      sourceHandle: source
+      target: '1760359879442'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: language
+          max_length: 48
+          options: []
+          required: false
+          type: text-input
+          variable: language
+      height: 88
+      id: '1751390574375'
+      position:
+        x: 30
+        y: 250
+      positionAbsolute:
+        x: 30
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 测试
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 100
+      id: '1760359879442'
+      position:
+        x: 834.0620012504048
+        y: 167.2705610479736
+      positionAbsolute:
+        x: 834.0620012504048
+        y: 167.2705610479736
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        answer: 失败
+        selected: false
+        title: 直接回复 2
+        type: answer
+        variables: []
+      height: 100
+      id: '1760441183573'
+      position:
+        x: 834.0620012504048
+        y: 435.08344356186944
+      positionAbsolute:
+        x: 834.0620012504048
+        y: 435.08344356186944
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1751390574375'
+          - language
+        error_strategy: fail-branch
+        model:
+          completion_params: {}
+          mode: chat
+          name: gpt-5
+          provider: langgenius/openai/openai
+        prompt_template:
+        - role: system
+          text: '{{#sys.query#}}'
+        - role: user
+          text: '{{#sys.query#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: true
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              age:
+                type: number
+              name:
+                description: name
+                type: string
+            required:
+            - name
+            type: object
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 153
+      id: '1760442406177'
+      position:
+        x: 332
+        y: 250
+      positionAbsolute:
+        x: 332
+        y: 250
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -27.238817793774615
+      y: -41.43968851396153
+      zoom: 0.7897274962195574
+  rag_pipeline_variables: []
+

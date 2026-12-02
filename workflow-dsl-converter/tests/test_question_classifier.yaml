@@ -1,0 +1,86 @@
+version: '0.4.0'
+kind: app
+app:
+  name: 问题分类器测试
+  description: ''
+  mode: advanced-chat
+workflow:
+  graph:
+    nodes:
+      - id: '1751390574375'
+        type: custom
+        position: {x: 933, y: 312}
+        data:
+          type: start
+          title: 开始
+          variables:
+            - variable: language
+              label: language
+              type: text-input
+              max_length: 48
+              required: false
+      - id: '1760359816321'
+        type: custom
+        position: {x: 1235, y: 312}
+        data:
+          type: question-classifier
+          title: 问题分类器
+          classes:
+            - id: '1'
+              name: '{{#1751390574375.language#}}是中文'
+            - id: '2'
+              name: '{{#1751390574375.language#}}是英文'
+          instruction: '{{#conversation.var#}}测试'
+          model:
+            provider: langgenius/openai/openai
+            name: gpt-5
+            mode: chat
+            completion_params:
+              temperature: 0.7
+          query_variable_selector:
+            - '1751390574375'
+            - sys.query
+          vision:
+            enabled: false
+      - id: '1760359879442'
+        type: custom
+        position: {x: 1537, y: 312}
+        data:
+          type: answer
+          title: 中文回复
+          answer: 测试中文
+      - id: '1760359886175'
+        type: custom
+        position: {x: 1537, y: 451}
+        data:
+          type: answer
+          title: 英文回复
+          answer: 测试英文
+    edges:
+      - id: edge_1
+        source: '1751390574375'
+        target: '1760359816321'
+        data:
+          sourceType: start
+          targetType: question-classifier
+      - id: edge_2
+        source: '1760359816321'
+        sourceHandle: '1'
+        target: '1760359879442'
+        data:
+          sourceType: question-classifier
+          targetType: answer
+      - id: edge_3
+        source: '1760359816321'
+        sourceHandle: '2'
+        target: '1760359886175'
+        data:
+          sourceType: question-classifier
+          targetType: answer
+  conversation_variables:
+    - id: 861e8428-ecf1-4ae0-be8d-3ec65efee14e
+      name: var
+      value_type: string
+      value: ''
+  features: {}
+  environment_variables: []

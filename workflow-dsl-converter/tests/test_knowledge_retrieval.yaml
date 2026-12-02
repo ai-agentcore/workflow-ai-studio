@@ -1,0 +1,99 @@
+version: '0.4.0'
+kind: app
+app:
+  name: 知识库测试
+  description: ''
+  mode: advanced-chat
+workflow:
+  graph:
+    nodes:
+      - id: '1751390574375'
+        type: custom
+        position: {x: 933, y: 312}
+        data:
+          type: start
+          title: 开始
+          variables:
+            - variable: language
+              label: language
+              type: text-input
+              max_length: 48
+              required: false
+      - id: '1760413892501'
+        type: custom
+        position: {x: 1235, y: 312}
+        data:
+          type: knowledge-retrieval
+          title: 知识检索
+          dataset_ids:
+            - fyr+5ttmekZNsUy8Xxg1cPOgM9szhpSI3snqiqh4wyfnoUVeIIOmUJXd8gkKkvY3
+          multiple_retrieval_config:
+            reranking_enable: true
+            reranking_mode: reranking_model
+            reranking_model:
+              model: gte-rerank
+              provider: langgenius/tongyi/tongyi
+            score_threshold: 0.8
+            top_k: 4
+            weights:
+              keyword_setting:
+                keyword_weight: 0
+              vector_setting:
+                embedding_model_name: text-embedding-3-large
+                embedding_provider_name: langgenius/openai/openai
+                vector_weight: 1
+              weight_type: customized
+          query_variable_selector:
+            - '1751390574375'
+            - sys.query
+          retrieval_mode: multiple
+      - id: '1760414388807'
+        type: custom
+        position: {x: 1595, y: 306}
+        data:
+          type: knowledge-retrieval
+          title: 知识检索 2
+          dataset_ids:
+            - fyr+5ttmekZNsUy8Xxg1cPOgM9szhpSI3snqiqh4wyfnoUVeIIOmUJXd8gkKkvY3
+          multiple_retrieval_config:
+            reranking_enable: false
+            reranking_mode: weighted_score
+            score_threshold: 0.8
+            top_k: 4
+          query_variable_selector:
+            - '1751390574375'
+            - sys.query
+          retrieval_mode: multiple
+      - id: '1760359879442'
+        type: custom
+        position: {x: 1895, y: 306}
+        data:
+          type: answer
+          title: 成功回复
+          answer: 成功
+    edges:
+      - id: edge_1
+        source: '1751390574375'
+        target: '1760413892501'
+        data:
+          sourceType: start
+          targetType: knowledge-retrieval
+      - id: edge_2
+        source: '1760413892501'
+        target: '1760414388807'
+        data:
+          sourceType: knowledge-retrieval
+          targetType: knowledge-retrieval
+      - id: edge_3
+        source: '1760414388807'
+        target: '1760359879442'
+        data:
+          sourceType: knowledge-retrieval
+          targetType: answer
+  conversation_variables:
+    - id: 861e8428-ecf1-4ae0-be8d-3ec65efee14e
+      name: var
+      value_type: string
+      value: ''
+  features: {}
+  environment_variables: []

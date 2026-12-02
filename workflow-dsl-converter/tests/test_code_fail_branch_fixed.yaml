@@ -1,0 +1,203 @@
+version: 0.0.1
+kind: workflow
+type: ai-studio
+app:
+  name: Code节点fail-branch测试
+  description: ''
+  mode: Express
+dependencies: []
+workflow:
+  graph:
+    nodes:
+    - id: start_node
+      type: custom
+      data:
+        type: start
+        title: 开始
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        variables: []
+      position:
+        x: 30
+        y: 300
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 30
+        y: 300
+      width: 242
+      height: 88
+      selected: false
+    - id: code1
+      type: custom
+      data:
+        type: code
+        title: 代码执行
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        variables: []
+        code_language: python3
+        code: "def main():\n    return {\"result\": \"success\"}\n"
+        outputs:
+          result:
+            type: string
+        error_strategy: fail-branch
+      position:
+        x: 350
+        y: 300
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 350
+        y: 300
+      width: 242
+      height: 88
+      selected: false
+    - id: answer1
+      type: custom
+      data:
+        type: answer
+        title: 成功回复
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        answer: 成功
+      position:
+        x: 700
+        y: 200
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 700
+        y: 200
+      width: 242
+      height: 100
+      selected: false
+    - id: answer2
+      type: custom
+      data:
+        type: answer
+        title: 失败回复
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        answer: 失败
+      position:
+        x: 700
+        y: 400
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 700
+        y: 400
+      width: 242
+      height: 100
+      selected: false
+    - id: end_node
+      type: custom
+      data:
+        type: end
+        title: 结束
+        desc: ''
+        outputs: []
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds:
+        - target
+        - target
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+      position:
+        x: 1242
+        y: 300.0
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 1242
+        y: 300.0
+      width: 244
+      height: 54
+      selected: false
+    edges:
+    - id: start-source-code1-target
+      type: custom
+      source: start_node
+      sourceHandle: source
+      target: code1
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: code
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    - id: code1-source-answer1-target
+      type: custom
+      source: code1
+      sourceHandle: source
+      target: answer1
+      targetHandle: target
+      data:
+        sourceType: code
+        targetType: answer
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    - id: answer1-source-end_node-target
+      type: custom
+      source: answer1
+      sourceHandle: source
+      target: end_node
+      targetHandle: target
+      data:
+        sourceType: answer
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    - id: answer2-source-end_node-target
+      type: custom
+      source: answer2
+      sourceHandle: source
+      target: end_node
+      targetHandle: target
+      data:
+        sourceType: answer
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7
+  features: {}
+  environment_variables: {}
+  conversation_variables: []

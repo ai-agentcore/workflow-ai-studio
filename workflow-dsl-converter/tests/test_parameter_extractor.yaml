@@ -1,0 +1,122 @@
+version: '0.4.0'
+kind: app
+app:
+  name: 参数提取器测试
+  description: ''
+  mode: advanced-chat
+dependencies:
+  - current_identifier: null
+    type: marketplace
+    value:
+      marketplace_plugin_unique_identifier: langgenius/openai:0.2.3
+      version: null
+workflow:
+  graph:
+    nodes:
+      - id: '1751390574375'
+        type: custom
+        position: {x: 30, y: 251.5}
+        data:
+          type: start
+          title: 开始
+          variables:
+            - variable: language
+              label: language
+              type: text-input
+              max_length: 48
+              required: false
+      - id: '1760431337040'
+        type: custom
+        position: {x: 366, y: 251.5}
+        data:
+          type: parameter-extractor
+          title: 参数提取器
+          instruction: 指令 {{#sys.query#}}
+          model:
+            provider: langgenius/openai/openai
+            name: gpt-4o-mini
+            mode: chat
+            completion_params:
+              temperature: 0.7
+          parameters:
+            - name: query
+              type: string
+              description: key words for searching
+              options: []
+              required: true
+            - name: hl
+              type: string
+              description: Language
+              options: []
+              required: false
+            - name: gl
+              type: string
+              description: Country
+              options: []
+              required: false
+          query:
+            - sys
+            - query
+          reasoning_mode: function_call
+          vision:
+            enabled: false
+      - id: '1760431396923'
+        type: custom
+        position: {x: 684, y: 251.5}
+        data:
+          type: parameter-extractor
+          title: 参数提取器 2
+          instruction: 指令{{#1760431337040.query#}}
+          model:
+            provider: langgenius/openai/openai
+            name: gpt-4o-mini
+            mode: chat
+            completion_params:
+              temperature: 0.7
+          parameters:
+            - name: test
+              type: string
+              description: 测试
+              required: true
+          query:
+            - '1760431337040'
+            - query
+          reasoning_mode: prompt
+          vision:
+            enabled: false
+      - id: '1760359879442'
+        type: custom
+        position: {x: 1097, y: 251.5}
+        data:
+          type: answer
+          title: 直接回复
+          answer: |
+            {{#1760431396923.test#}}
+            {{#1760431396923.__usage#}}
+            {{#1760431337040.__is_success#}}
+    edges:
+      - id: edge_1
+        source: '1751390574375'
+        target: '1760431337040'
+        data:
+          sourceType: start
+          targetType: parameter-extractor
+      - id: edge_2
+        source: '1760431337040'
+        target: '1760431396923'
+        data:
+          sourceType: parameter-extractor
+          targetType: parameter-extractor
+      - id: edge_3
+        source: '1760431396923'
+        target: '1760359879442'
+        data:
+          sourceType: parameter-extractor
+          targetType: answer
+  conversation_variables:
+    - id: 861e8428-ecf1-4ae0-be8d-3ec65efee14e
+      name: var
+      value_type: string
+      value: ''
+  features: {}
+  environment_variables: []

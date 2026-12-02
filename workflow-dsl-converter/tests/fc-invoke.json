@@ -1,0 +1,45 @@
+{
+  "function": "convert",
+  "params": {
+    "difyDsl": {
+      "app": {
+        "name": "fc-converter-smoke",
+        "description": "Local conversion",
+        "mode": "advanced-chat"
+      },
+      "workflow": {
+        "graph": {
+          "nodes": [
+            {
+              "id": "start",
+              "type": "custom",
+              "data": {
+                "type": "start",
+                "title": "Start",
+                "variables": []
+              }
+            },
+            {
+              "id": "answer",
+              "type": "custom",
+              "data": {
+                "type": "answer",
+                "title": "Answer",
+                "answer": "Hello"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "start-answer",
+              "source": "start",
+              "target": "answer",
+              "sourceHandle": "source",
+              "targetHandle": "target"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

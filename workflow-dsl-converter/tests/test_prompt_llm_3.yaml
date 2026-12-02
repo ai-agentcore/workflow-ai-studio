@@ -1,0 +1,55 @@
+app:
+  mode: workflow
+  name: 测试3
+kind: app
+version: 0.3.1
+workflow:
+  conversation_variables: []
+  environment_variables: {}
+  features: {}
+  graph:
+    edges:
+    - id: edge_1
+      source: start_1
+      target: llm_3
+    nodes:
+    - data:
+        title: 开始
+        type: start
+        variables: []
+      id: start_1
+      position:
+        x: 100
+        y: 100
+      type: custom
+    - data:
+        context:
+          enabled: false
+        memory:
+          query_prompt_template: '当前时间：{{#time.text#}}
+
+            用户问题：{{#sys.query#}}'
+          window:
+            enabled: true
+            size: 10
+        model:
+          completion_params:
+            temperature: 0.7
+          name: gpt-4
+          provider: openai
+        prompt_template:
+        - id: sys-1
+          role: system
+          text: 你是一个助手
+        - id: user-1
+          role: user
+          text: 简单问题：{{#sys.query#}}
+        title: LLM节点
+        type: llm
+        vision:
+          enabled: false
+      id: llm_3
+      position:
+        x: 400
+        y: 100
+      type: custom

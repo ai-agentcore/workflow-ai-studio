@@ -1,0 +1,49 @@
+#!/bin/bash
+
+# FC Custom Runtime Bootstrap Script
+set -e
+
+echo "=== FunFlowDSLConverter Custom Runtime Bootstrap ==="
+
+# 1. 设置环境变量（仅 bootstrap 需要的）
+# 独立 ZIP 不依赖部署 YAML 或账号专属依赖层
+export PATH="/var/fc/lang/python3.10/bin:/var/fc/lang/nodejs20/bin:${PATH}"
+export PYTHONPATH="/code/python:/code/src${PYTHONPATH:+:${PYTHONPATH}}"
+export PYTHONUNBUFFERED=1
+export PYTHONDONTWRITEBYTECODE=1
+export NODE_ENV=production
+
+# 2. 检查运行环境
+echo "Checking Python..."
+python3 --version || { echo "Python not found!"; exit 1; }
+
+echo "Checking Node.js..."
+node --version || { echo "Node.js not found!"; exit 1; }
+
+# 3. 依赖随 ZIP 提供，启动时不访问包仓库
+python3 -c 'import yaml, flask'
+if [ ! -d "/code/node_modules" ]; then
+    echo "ERROR: node_modules missing; rebuild the FC ZIP before deployment"
+    exit 1
+fi
+
+# 4. 验证 CloudFlowConverter Bundle 存在
+CONVERTER_JS="/code/src/cloudflow-converter.js"
+if [ ! -f "$CONVERTER_JS" ]; then
+    echo "ERROR: CloudFlowConverter bundle not found at $CONVERTER_JS"
+    echo "Please ensure cloudflow-converter.js is copied to the src directory"
+    exit 1
+else
+    echo "CloudFlowConverter bundle found"
+fi
+
+# 5. 验证文件存在
+if [ ! -f "/code/src/server.py" ]; then
+    echo "ERROR: server.py not found!"
+    exit 1
+fi
+
+# 6. 启动 Flask HTTP Server
+echo "Starting Flask server on port ${FC_SERVER_PORT:-9000}..."
+cd /code/src
+exec python3 server.py

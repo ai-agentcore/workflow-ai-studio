@@ -1,0 +1,69 @@
+version: '0.3.1'
+kind: app
+app:
+  name: 算命rag
+  mode: advanced-chat
+workflow:
+  graph:
+    nodes:
+      - id: '1751390574375'
+        type: custom
+        position: {x: 933, y: 312}
+        data:
+          type: start
+          title: 开始
+          variables:
+            - variable: language
+              label: language
+              type: text-input
+              max_length: 48
+              required: false
+      - id: llm
+        type: custom
+        position: {x: 1746, y: 323}
+        data:
+          type: llm
+          title: 算命应用
+          model:
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+            name: DeepSeek-V3-0324
+            mode: chat
+            completion_params:
+              temperature: 0.7
+          prompt_template:
+            - role: system
+              text: '# 技能说明：  技能1:敏感问题判断'
+              id: 2e088c9f-1fcd-4798-aa0e-535c380a8146
+          memory:
+            query_prompt_template: '当前时间：{{#1751956165545.text#}}
+
+              用户问题：{{#sys.query#}}
+
+              语种：{{#1751390574375.language#}}'
+            role_prefix:
+              assistant: ''
+              user: ''
+            window:
+              enabled: true
+              size: 20
+          context:
+            enabled: false
+          vision:
+            enabled: false
+      - id: answer
+        type: custom
+        position: {x: 2014, y: 312}
+        data:
+          type: answer
+          title: 直接回复
+          answer: '{{#llm.text#}}'
+    edges:
+      - id: llm-answer
+        source: llm
+        target: answer
+      - id: start-llm
+        source: '1751390574375'
+        target: llm
+  conversation_variables: []
+  features: {}
+  environment_variables: {}

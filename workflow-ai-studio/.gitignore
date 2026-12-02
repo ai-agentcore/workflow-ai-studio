@@ -1,0 +1,13 @@
+config.local.json
+config.local.*.json
+.env
+.env.*
+.DS_Store
+go.work
+go.work.sum
+frontend/node_modules/
+frontend/dist/
+.logs/
+.cache/
+backend/lab-server
+test-results/

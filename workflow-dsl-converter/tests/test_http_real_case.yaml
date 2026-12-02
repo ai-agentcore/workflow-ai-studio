@@ -1,0 +1,72 @@
+version: '0.4.0'
+kind: app
+app:
+  name: 算命rag
+  description: ''
+  mode: advanced-chat
+workflow:
+  graph:
+    nodes:
+      - id: '1751390574375'
+        type: custom
+        position: {x: 933, y: 312}
+        data:
+          type: start
+          title: 开始
+          variables:
+            - variable: language
+              label: language
+              type: text-input
+              max_length: 48
+              required: false
+      - id: '1753325728136'
+        type: custom
+        position: {x: 1367, y: 352}
+        data:
+          type: http-request
+          title: HTTP 请求
+          method: post
+          url: https://api.example.com/search
+          authorization:
+            type: api-key
+            config:
+              type: bearer
+              api_key: EXAMPLE_API_KEY
+          headers: X-API-Key:EXAMPLE_API_KEY
+          params: test-params:test
+          body:
+            type: json
+            data:
+              - id: key-value-451
+                key: ''
+                type: text
+                value: "{\n  \"query\": \"{{#sys.query#}}\"\n}"
+          timeout:
+            connect: 1
+            read: 1
+            write: 1
+            max_connect_timeout: 0
+            max_read_timeout: 0
+            max_write_timeout: 0
+          retry_config:
+            retry_enabled: true
+            max_retries: 3
+            retry_interval: 100
+          ssl_verify: true
+      - id: '1760338593742'
+        type: custom
+        position: {x: 1669, y: 352}
+        data:
+          type: answer
+          title: 直接回复
+          answer: aaa
+    edges:
+      - id: edge_1
+        source: '1751390574375'
+        target: '1753325728136'
+      - id: edge_2
+        source: '1753325728136'
+        target: '1760338593742'
+  conversation_variables: []
+  features: {}
+  environment_variables: []

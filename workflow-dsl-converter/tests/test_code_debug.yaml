@@ -1,0 +1,420 @@
+version: 0.0.1
+kind: workflow
+type: ai-studio
+app:
+  name: 4）算命rag
+  description: ''
+  mode: Express
+dependencies: []
+workflow:
+  graph:
+    nodes:
+    - id: '1751390574375'
+      type: custom
+      data:
+        type: start
+        title: 开始
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        variables:
+        - label: language
+          max_length: 48
+          options: []
+          required: false
+          type: text-input
+          variable: language
+      position:
+        x: 30
+        y: 463
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 30
+        y: 463
+      width: 242
+      height: 88
+      selected: false
+    - id: '1760438352218'
+      type: custom
+      data:
+        type: llm
+        title: LLM
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        variables: []
+        model:
+          provider: OpenAI
+          name: gpt-4o-mini
+          url: ''
+          mode: gpt-4o-mini
+          completion_params:
+            temperature: 0.7
+          api_key: ''
+          features:
+          - agent-thought
+          model_set_provider: OpenAI
+          model_type: llm
+          modelType: llm
+        prompt_template:
+        - id: 10368f3c-7033-43cd-a9ea-7c3a3f7d0ada
+          role: system
+          text: '{{#sys.query#}}'
+        - role: user
+          text: '{{#sys.query#}}'
+        context:
+          enabled: true
+          variable_selector:
+          - sys
+          - query
+        vision:
+          enabled: false
+      position:
+        x: 332
+        y: 463
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 332
+        y: 463
+      width: 242
+      height: 88
+      selected: false
+    - id: 1760438352218_parallel
+      type: custom
+      data:
+        type: parallel
+        title: 1760438352218 parallel
+        desc: ''
+        start_node_id: 1760438352218_parallelstart
+        iterator_selector: []
+        output_selector: []
+        _children:
+        - 1760438352218_parallelstart
+        - '1760359879442'
+        - 1760438352218_parallelstart_1760438411104
+        - '1760438411104'
+        _parallelChildren:
+        - parallelStartNodeId: 1760438352218_parallelstart
+          parallelChildren:
+          - '1760359879442'
+        - parallelStartNodeId: 1760438352218_parallelstart_1760438411104
+          parallelChildren:
+          - '1760438411104'
+        is_parallel: false
+        parallel_nums: 10
+        error_handle_mode: terminated
+        selected: false
+        _connectedSourceHandleIds:
+        - source
+        _connectedTargetHandleIds:
+        - target
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+      position:
+        x: 634
+        y: 341.34534736234076
+      targetPosition: left
+      sourcePosition: right
+      zIndex: 1
+      positionAbsolute:
+        x: 634
+        y: 341.34534736234076
+      width: 500
+      height: 417.4068324590019
+      selected: false
+    - id: 1760438352218_parallelstart
+      type: custom-parallel-start
+      data:
+        title: ''
+        desc: ''
+        type: parallel-start
+        isInParallel: true
+        parallel_start_id: 1760438352218_parallelstart
+        selected: false
+        _connectedSourceHandleIds:
+        - source
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+      position:
+        x: 24
+        y: 68
+      targetPosition: left
+      sourcePosition: right
+      zIndex: 1002
+      parentId: 1760438352218_parallel
+      selectable: false
+      draggable: false
+      positionAbsolute:
+        x: 658
+        y: 409.34534736234076
+      width: 44
+      height: 48
+    - id: '1760359879442'
+      type: custom
+      data:
+        type: answer
+        title: 直接回复
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        isInParallel: true
+        parallel_id: 1760438352218_parallel
+        answer: 测试
+        parallel_start_id: 1760438352218_parallelstart
+      position:
+        x: 251.98782494578836
+        y: 80.0
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 885.9878249457884
+        y: 421.34534736234076
+      width: 242
+      height: 100
+      selected: false
+      parentId: 1760438352218_parallel
+    - id: 1760438352218_parallelstart_1760438411104
+      type: custom-parallel-start
+      data:
+        title: ''
+        desc: ''
+        type: parallel-start
+        isInParallel: true
+        parallel_start_id: 1760438352218_parallelstart_1760438411104
+        selected: false
+        _connectedSourceHandleIds:
+        - source
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+      position:
+        x: 24
+        y: 168
+      targetPosition: left
+      sourcePosition: right
+      zIndex: 1002
+      parentId: 1760438352218_parallel
+      selectable: true
+      draggable: false
+      positionAbsolute:
+        x: 658
+        y: 509.34534736234076
+      width: 44
+      height: 48
+    - id: '1760438411104'
+      type: custom
+      data:
+        type: code
+        title: 代码执行
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        isInParallel: true
+        parallel_id: 1760438352218_parallel
+        variables:
+        - value_selector:
+          - '1760438352218'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1760438352218'
+          - reasoning_content
+          value_type: string
+          variable: arg2
+        code_language: python3
+        code: "\ndef main(arg1: str, arg2: str):\n    return {\n        \"result\"\
+          : arg1 + arg2,\n    }\n"
+        outputs:
+          result:
+            children: null
+            type: string
+        error_strategy: fail-branch
+        parallel_start_id: 1760438352218_parallelstart_1760438411104
+      position:
+        x: 275.78316514481025
+        y: 325.4068324590019
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 909.7831651448103
+        y: 666.7521798213427
+      width: 242
+      height: 52
+      selected: false
+      parentId: 1760438352218_parallel
+    - id: end_node
+      type: custom
+      data:
+        type: end
+        title: 结束
+        desc: ''
+        outputs: []
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds:
+        - target
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+      position:
+        x: 1434
+        y: 341.34534736234076
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 1434
+        y: 341.34534736234076
+      width: 244
+      height: 54
+      selected: false
+    edges:
+    - id: 1751390574375-source-1760438352218-target
+      type: custom
+      source: '1751390574375'
+      sourceHandle: source
+      target: '1760438352218'
+      targetHandle: target
+      data:
+        sourceType: start
+        targetType: llm
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    - id: 1760438352218-source-1760438352218_parallel-target
+      type: custom
+      source: '1760438352218'
+      sourceHandle: source
+      target: 1760438352218_parallel
+      targetHandle: target
+      data:
+        sourceType: llm
+        targetType: parallel
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    - id: 1760438352218_parallelstart-source-1760359879442-target
+      type: custom
+      source: 1760438352218_parallelstart
+      sourceHandle: source
+      target: '1760359879442'
+      targetHandle: target
+      data:
+        sourceType: parallel-start
+        targetType: answer
+        isInIteration: false
+        isInLoop: false
+        isInParallel: true
+        parallel_id: 1760438352218_parallel
+      zIndex: 1002
+      selected: false
+    - id: 1760438352218_parallelstart_1760438411104-source-1760438411104-target
+      type: custom
+      source: 1760438352218_parallelstart_1760438411104
+      sourceHandle: source
+      target: '1760438411104'
+      targetHandle: target
+      data:
+        sourceType: parallel-start
+        targetType: code
+        isInIteration: false
+        isInLoop: false
+        isInParallel: true
+        parallel_id: 1760438352218_parallel
+      zIndex: 1002
+      selected: false
+    - id: 1760438352218_parallel-source-end_node-target
+      type: custom
+      source: 1760438352218_parallel
+      sourceHandle: source
+      target: end_node
+      targetHandle: target
+      data:
+        sourceType: parallel
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7
+  features: {}
+  environment_variables: {}
+  conversation_variables:
+  - id: 2c045e80-2d9c-4df3-ac4d-b8fe85b14309
+    name: var_7
+    value_type: array[object]
+    value:
+    - name: Bob
+    description: var_7
+  - id: a6d8083b-59d5-4607-a7a6-5691ee78a167
+    name: var_6
+    value_type: array[boolean]
+    value:
+    - false
+    - true
+    description: ''
+  - id: 727f5456-1c09-44e3-8bc3-fa168e30743c
+    name: var_5
+    value_type: array[number]
+    value:
+    - 1
+    - 2
+    description: ''
+  - id: 93e04c49-e71a-4f9f-b7bb-b9ad21887253
+    name: var_4
+    value_type: array[string]
+    value:
+    - aa
+    - bb
+    description: ''
+  - id: 232dbfc8-dc1f-49b9-b663-56eacb0fab97
+    name: var_3
+    value_type: object
+    value:
+      name: John
+    description: var_3
+  - id: a8b24ee7-62d3-4d91-b91a-cb1be1139fb2
+    name: var_2
+    value_type: boolean
+    value: true
+    description: var_2
+  - id: 5e6d6b0f-9961-4a13-831b-f5ee1e815401
+    name: var_1
+    value_type: number
+    value: 11
+    description: var_1
+  - id: 861e8428-ecf1-4ae0-be8d-3ec65efee14e
+    name: var_0
+    value_type: string
+    value: default
+    description: var_0

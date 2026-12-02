@@ -1,0 +1,220 @@
+version: 0.0.1
+kind: workflow
+type: ai-studio
+app:
+  name: Agent测试
+  description: ''
+  mode: Express
+dependencies: []
+workflow:
+  graph:
+    nodes:
+    - id: '1751390574375'
+      type: custom
+      data:
+        type: start
+        title: 开始
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        variables:
+        - variable: language
+          label: language
+          type: text-input
+          max_length: 48
+          required: false
+      position:
+        x: 933
+        y: 312
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 0
+        y: 0
+      width: 244
+      height: 54
+      selected: false
+    - id: '1760345295077'
+      type: custom
+      data:
+        type: agent
+        title: Agent
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        agent_strategy_provider_name: MCP Agent
+        agent_strategy_name: function_calling
+        agent_strategy_label: MCP FunctionCalling
+        agent_parameters:
+          model:
+            type: constant
+            value:
+              provider: OpenAI
+              model: gpt-5
+              mode: gpt-5
+              features:
+              - agent-thought
+              - tool-call
+              url: ''
+              api_key: ''
+              type: model-selector
+          mcp_server:
+            type: constant
+            value:
+            - provider_name: server_name1
+              tool_name: server-name1
+              tool_label: server-name1
+              parameters:
+                timeout: 50
+                sse_read_timeout: 50
+                url: https://mcp.example.com/sse
+                header:
+                  Authorization: ''
+              enabled: true
+            - provider_name: server_name2
+              tool_name: server-name2
+              tool_label: server-name2
+              parameters:
+                timeout: 50
+                sse_read_timeout: 50
+                url: https://mcp.example.com/sse
+                header:
+                  Authorization: ''
+              enabled: true
+          instruction:
+            type: constant
+            value: 你是一个编程助手
+          query:
+            type: constant
+            value: '{{#sys.query#}}'
+          maximum_iterations:
+            type: constant
+            value: 5
+          tools:
+            type: constant
+            value:
+            - provider_name: langgenius/google/google
+              type: myTool
+              tool_name: google_search
+              tool_label: 谷歌搜索
+              enabled: true
+              extra:
+                description: 一个用于执行 Google SERP 搜索的工具
+              schemas: []
+      position:
+        x: 1235
+        y: 312
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 0
+        y: 0
+      width: 244
+      height: 54
+      selected: false
+    - id: '1760344458181'
+      type: custom
+      data:
+        type: answer
+        title: 直接回复
+        desc: ''
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds: []
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+        answer: aa
+      position:
+        x: 1537
+        y: 312
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 0
+        y: 0
+      width: 244
+      height: 54
+      selected: false
+    - id: end_node
+      type: custom
+      data:
+        type: end
+        title: 结束
+        desc: ''
+        outputs: []
+        selected: false
+        _connectedSourceHandleIds: []
+        _connectedTargetHandleIds:
+        - target
+        _isEntering: false
+        _inParallelHovering: false
+        _waitingRun: false
+      position:
+        x: 3439
+        y: 711
+      targetPosition: left
+      sourcePosition: right
+      positionAbsolute:
+        x: 3439
+        y: 711
+      width: 244
+      height: 54
+      selected: false
+    edges:
+    - id: edge_1
+      type: custom
+      source: '1751390574375'
+      sourceHandle: source
+      target: '1760345295077'
+      targetHandle: target
+      data:
+        sourceType: custom
+        targetType: custom
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    - id: edge_2
+      type: custom
+      source: '1760345295077'
+      sourceHandle: source
+      target: '1760344458181'
+      targetHandle: target
+      data:
+        sourceType: custom
+        targetType: custom
+        isInIteration: false
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    - id: 1760344458181-source-end_node-target
+      type: custom
+      source: '1760344458181'
+      sourceHandle: source
+      target: end_node
+      targetHandle: target
+      data:
+        sourceType: answer
+        targetType: end
+        isInLoop: false
+        isInParallel: false
+      zIndex: 0
+      selected: false
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7
+  features: {}
+  environment_variables: {}
+  conversation_variables: []
